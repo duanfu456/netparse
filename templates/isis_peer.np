@@ -1,0 +1,103 @@
+# ══ display isis peer verbose 检查表（ISIS 邻居详情）══
+# 结构：邻居头行（对齐分隔）→ verbose 详情块（Key: Value）→ 下一个邻居
+# 头行 System Id 可能带 * 标记（本机侧伪节点），PRI 列可能是 --
+# End.X Sid 每邻居可多条 → EndX_Sids 子列表收集
+
+# ── 邻居明细（头行触发，每邻居一条；verbose 详情行由同帧规则吸收）──
+IsisPeer type(list) start(^[A-Za-z0-9-]+[*]?\s+\S+\s+\S+\s+(?:Up|Down|Init|L1/L2)\s) end_indent(0) desc(ISIS邻居)
+[value]
+SystemId   type(str) reg([A-Za-z0-9-]+[*]?) desc(系统ID)
+Interface  type(str) reg(\S+) desc(接口)
+CircuitId  type(str) reg(\S+) desc(链路ID)
+State      type(str) reg(Up|Down|Init|L1/L2) desc(状态)
+HoldTime   type(str) reg(\S+) desc(保持时间)
+PeerType   type(str) reg(L1|L2|L1/L2) desc(类型)
+PRI        type(str) reg(\S+) desc(优先级)
+MTSupported      type(str) reg([^ ].*[^ ]) desc(支持的MT)
+LocalMTIDs       type(str) reg([^ ].*[^ ]) desc(本机MT)
+AreaAddresses    type(str) reg([^ ].*[^ ]) desc(区域地址)
+PeerIPs          type(str) reg([^ ].*[^ ]) desc(对端IPv4)
+PeerIPv6Links    type(str) reg([^ ].*[^ ]) desc(对端链路本地IPv6)
+PeerIPv6Glb      type(str) reg([^ ].*[^ ]) desc(对端全球IPv6)
+Uptime           type(str) reg(\S+) desc(在线时长)
+PeerUpTime       type(str) reg([^ ].*[^ ]) desc(邻居Up时刻)
+AdjProtocol      type(str) reg([^ ].*[^ ]) desc(邻接协议)
+RestartCapable   type(str) reg(YES|NO) desc(可重启)
+SuppressedAdj    type(str) reg(YES|NO) desc(抑制邻接)
+PeerSystemId     type(str) reg([0-9a-fA-F.]+) desc(对端系统ID)
+BFDIncrCost      type(str) reg([^ ].*[^ ]) desc(BFD增-cost状态)
+MTBFDRequired    type(str) reg([^ ].*[^ ]) desc(MT BFD要求)
+ReverseCost      type(str) reg(\S+) desc(反向开销)
+EndXSids type(list) desc(End.X SID)
+  Sid type(str) reg(.+) desc(SID)
+[rule]
+^(${SystemId})\s+(${Interface})\s+(${CircuitId})\s+(${State})\s+(${HoldTime})\s+(${PeerType})\s+(${PRI})
+^\s*MT IDs supported\s+:\s+(${MTSupported}.*?)\s*$
+^\s*Local MT IDs\s+:\s+(${LocalMTIDs}.*?)\s*$
+^\s*Area Address\(es\)?\s*:\s+(${AreaAddresses}.*?)\s*$
+^\s*Peer IP Address\(es\)?\s*:\s+(${PeerIPs}.*?)\s*$
+^\s*Peer IPV6 Address\(es\)?\s*:\s+(${PeerIPv6Links}.*?)\s*$
+^\s*Peer IPV6 GlbAddr\(es\)?\s*:\s+(${PeerIPv6Glb}.*?)\s*$
+^\s*Uptime\s+:\s+(${Uptime}.*?)\s*$
+^\s*Peer Up Time\s+:\s+(${PeerUpTime}.*?)\s*$
+^\s*Adj Protocol\s+:\s+(${AdjProtocol}.*?)\s*$
+^\s*Restart Capable\s+:\s+(${RestartCapable}.*?)\s*$
+^\s*Suppressed Adj\s+:\s+(${SuppressedAdj}.*?)\s*$
+^\s*Peer System Id\s+:\s+(${PeerSystemId}.*?)\s*$
+^\s*BFD Incr-Cost State\s+:\s+(${BFDIncrCost}.*?)\s*$
+^\s*MT IDs BFD Required\s+:\s+(${MTBFDRequired}.*?)\s*$
+^\s*Reverse Cost State\s+:\s+(${ReverseCost}.*?)\s*$
+^\s*End\.X Sid\s+:\s+(${EndXSids.Sid}.*)
+
+
+[__test__.01]
+cfgstr="""
+<XX-BB-2-HW>display  isis peer  verbose
+                          Peer Verbose information for ISIS(1)
+  System Id     Interface          Circuit Id        State HoldTime Type     PRI
+--------------------------------------------------------------------------------
+YY-BB-4-H3C*    GE0/2/3            0000000005         Up   28s      L2       -- 
+  MT IDs supported     : 0(UP)  2(UP) 
+  Local MT IDs         : 0  2 
+  Area Address(es)     : 00     
+  Peer IP Address(es)  : 120.251.0.61      
+  Peer IPV6 Address(es): FE80::20C:29FF:FEDB:A41D
+  Peer IPV6 GlbAddr(es): 2409:8080:2::30
+  Uptime               : 294h46m44s
+  Peer Up Time         : 2026-11-25 06:12:07
+  Adj Protocol         : IPV4  IPV6
+  Restart Capable      : YES
+  Suppressed Adj       : NO
+  Peer System Id       : 1202.5000.0024
+  BFD Incr-Cost State  : MT0 : NO / MT2 : NO
+  MT IDs BFD Required  : 0(IPv4:FALSE IPv6:FALSE) 2(IPv6:FALSE)
+  Reverse Cost State   : --
+  End.X Sid            : 2409:8880:5F00:0:120:1:26:0/128(B:0 S:0 P:0 C:0)  NO-FLAVOR
+  End.X Sid            : 2409:8880:5F00:0:120:1:27:0/128(B:0 S:0 P:0 C:0)  PSP
+ZZ-BB-2-H3C*    GE0/2/12           0000000002         Up   24s      L2       -- 
+  MT IDs supported     : 0(UP)  2(UP) 
+  Local MT IDs         : 0  2 
+  Area Address(es)     : 00     
+  Peer IP Address(es)  : 120.251.0.17      
+  Peer IPV6 Address(es): FE80::20C:29FF:FED4:AA9B
+  Peer IPV6 GlbAddr(es): 2409:8080:2::8
+  Uptime               : 02h57m45s
+  Peer Up Time         : 2026-12-07 10:01:06
+  Adj Protocol         : IPV4  IPV6
+  Restart Capable      : YES
+  Suppressed Adj       : NO
+  Peer System Id       : 1202.5000.0032
+  BFD Incr-Cost State  : MT0 : NO / MT2 : NO
+  MT IDs BFD Required  : 0(IPv4:FALSE IPv6:FALSE) 2(IPv6:FALSE)
+  Reverse Cost State   : --
+  End.X Sid            : 2409:8880:5F00:0:120:1:2A:0/128(B:0 S:0 P:0 C:0)  NO-FLAVOR
+  End.X Sid            : 2409:8880:5F00:0:120:1:2B:0/128(B:0 S:0 P:0 C:0)  PSP
+Total Peer(s): 2
+<XX-BB-2-HW>     
+"""
+print("------")
+res=run(cfgstr)
+print(res.to_json())
+res.save("test.json")
+print("------")
+
