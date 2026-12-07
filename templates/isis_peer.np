@@ -13,41 +13,41 @@ State      type(str) reg(Up|Down|Init|L1/L2) desc(状态)
 HoldTime   type(str) reg(\S+) desc(保持时间)
 PeerType   type(str) reg(L1|L2|L1/L2) desc(类型)
 PRI        type(str) reg(\S+) desc(优先级)
-MTSupported      type(str) reg([^ ].*[^ ]) desc(支持的MT)
-LocalMTIDs       type(str) reg([^ ].*[^ ]) desc(本机MT)
-AreaAddresses    type(str) reg([^ ].*[^ ]) desc(区域地址)
-PeerIPs          type(str) reg([^ ].*[^ ]) desc(对端IPv4)
-PeerIPv6Links    type(str) reg([^ ].*[^ ]) desc(对端链路本地IPv6)
-PeerIPv6Glb      type(str) reg([^ ].*[^ ]) desc(对端全球IPv6)
+MTSupported      type(str) reg(.+) desc(支持的MT)
+LocalMTIDs       type(str) reg(.+) desc(本机MT)
+AreaAddresses    type(str) reg(.+) desc(区域地址)
+PeerIPs          type(str) reg(.+) desc(对端IPv4)
+PeerIPv6Links    type(str) reg(.+) desc(对端链路本地IPv6)
+PeerIPv6Glb      type(str) reg(.+) desc(对端全球IPv6)
 Uptime           type(str) reg(\S+) desc(在线时长)
-PeerUpTime       type(str) reg([^ ].*[^ ]) desc(邻居Up时刻)
-AdjProtocol      type(str) reg([^ ].*[^ ]) desc(邻接协议)
+PeerUpTime       type(str) reg(.+) desc(邻居Up时刻)
+AdjProtocol      type(str) reg(.+) desc(邻接协议)
 RestartCapable   type(str) reg(YES|NO) desc(可重启)
 SuppressedAdj    type(str) reg(YES|NO) desc(抑制邻接)
 PeerSystemId     type(str) reg([0-9a-fA-F.]+) desc(对端系统ID)
-BFDIncrCost      type(str) reg([^ ].*[^ ]) desc(BFD增-cost状态)
-MTBFDRequired    type(str) reg([^ ].*[^ ]) desc(MT BFD要求)
+BFDIncrCost      type(str) reg(.+) desc(BFD增-cost状态)
+MTBFDRequired    type(str) reg(.+) desc(MT BFD要求)
 ReverseCost      type(str) reg(\S+) desc(反向开销)
 EndXSids type(list) desc(End.X SID)
   Sid type(str) reg(.+) desc(SID)
 [rule]
-^(${SystemId})\s+(${Interface})\s+(${CircuitId})\s+(${State})\s+(${HoldTime})\s+(${PeerType})\s+(${PRI})
-^\s*MT IDs supported\s+:\s+(${MTSupported}.*?)\s*$
-^\s*Local MT IDs\s+:\s+(${LocalMTIDs}.*?)\s*$
-^\s*Area Address\(es\)?\s*:\s+(${AreaAddresses}.*?)\s*$
-^\s*Peer IP Address\(es\)?\s*:\s+(${PeerIPs}.*?)\s*$
-^\s*Peer IPV6 Address\(es\)?\s*:\s+(${PeerIPv6Links}.*?)\s*$
-^\s*Peer IPV6 GlbAddr\(es\)?\s*:\s+(${PeerIPv6Glb}.*?)\s*$
-^\s*Uptime\s+:\s+(${Uptime}.*?)\s*$
-^\s*Peer Up Time\s+:\s+(${PeerUpTime}.*?)\s*$
-^\s*Adj Protocol\s+:\s+(${AdjProtocol}.*?)\s*$
-^\s*Restart Capable\s+:\s+(${RestartCapable}.*?)\s*$
-^\s*Suppressed Adj\s+:\s+(${SuppressedAdj}.*?)\s*$
-^\s*Peer System Id\s+:\s+(${PeerSystemId}.*?)\s*$
-^\s*BFD Incr-Cost State\s+:\s+(${BFDIncrCost}.*?)\s*$
-^\s*MT IDs BFD Required\s+:\s+(${MTBFDRequired}.*?)\s*$
-^\s*Reverse Cost State\s+:\s+(${ReverseCost}.*?)\s*$
-^\s*End\.X Sid\s+:\s+(${EndXSids.Sid}.*)
+^${SystemId}\s+${Interface}\s+${CircuitId}\s+${State}\s+${HoldTime}\s+${PeerType}\s+${PRI}
+^\s*MT IDs supported\s+:\s+${MTSupported}
+^\s*Local MT IDs\s+:\s+${LocalMTIDs}
+^\s*Area Address\(es\)?\s*:\s+${AreaAddresses}
+^\s*Peer IP Address\(es\)?\s*:\s+${PeerIPs}
+^\s*Peer IPV6 Address\(es\)?\s*:\s+${PeerIPv6Links}
+^\s*Peer IPV6 GlbAddr\(es\)?\s*:\s+${PeerIPv6Glb}
+^\s*Uptime\s+:\s+${Uptime}
+^\s*Peer Up Time\s+:\s+${PeerUpTime}
+^\s*Adj Protocol\s+:\s+${AdjProtocol}
+^\s*Restart Capable\s+:\s+${RestartCapable}
+^\s*Suppressed Adj\s+:\s+${SuppressedAdj}
+^\s*Peer System Id\s+:\s+${PeerSystemId}
+^\s*BFD Incr-Cost State\s+:\s+${BFDIncrCost}
+^\s*MT IDs BFD Required\s+:\s+${MTBFDRequired}
+^\s*Reverse Cost State\s+:\s+${ReverseCost}
+^\s*End\.X Sid\s+:\s+${EndXSids.Sid}
 
 
 [__test__.01]
