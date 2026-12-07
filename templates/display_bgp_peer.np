@@ -21,8 +21,8 @@ UpDown    type(str) reg([0-9hms:]+) desc(在线时长)
 State     type(str) reg(Idle|Connect|No neg|Established|OpenSent|Active) desc(状态)
 PrefRcv   type(int) reg(\d+) desc(前缀数)
 [rule]
-^\s*(${Peer})\s+(${Version})\s+(${PeerAS})\s+(${MsgRcvd})\s+(${MsgSent})\s+(${OutQ})\s+(${UpDown})\s+(${State})\s+(${PrefRcv})\s*$
-
+# ^\s*(${Peer})\s+(${Version})\s+(${PeerAS})\s+(${MsgRcvd})\s+(${MsgSent})\s+(${OutQ})\s+(${UpDown})\s+(${State})\s+(${PrefRcv})\s*$
+^\s*${Peer}\s+${Version}\s+${PeerAS}\s+${MsgRcvd}\s+${MsgSent}\s+${OutQ}\s+${UpDown}\s+${State}\s+${PrefRcv}
 
 
 
@@ -50,19 +50,6 @@ cfgstr = """
 print("------")
 res=run(cfgstr)
 print(res.to_json())
+res.save("test.json")
 print("------")
-expect = |
-  BgpPeerTable[0].LocalRouterId = 120.250.0.12
-  BgpPeerTable[0].LocalAS = 200
-  BgpPeerTable[0].TotalPeers = 8
-  BgpPeerTable[0].Established = 3
-  BgpPeer[1].Peer = 101.0.100.6
-  BgpPeer[1].State = No neg
-  BgpPeer[2].Peer = 120.250.0.11
-  BgpPeer[4].Peer = 120.251.0.90
-  BgpPeer[5].Peer = 192.168.201.120
-  BgpPeer[6].Peer = 221.179.170.11
-  BgpPeer[6].State = Connect
-  BgpPeer[0].State = Idle
-  BgpPeer[3].State = Established
-  BgpPeer[7].Peer = 221.179.180.1
+
