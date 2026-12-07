@@ -1,0 +1,68 @@
+BgpPeerTable type(list) start(BGP local router ID) end_indent(0) desc(BGP邻居表摘要)
+[value]
+LocalRouterId type(str) reg([0-9.]+) desc(本机 Router ID)
+LocalAS       type(int) reg(\d+) desc(本机 AS 号)
+TotalPeers    type(int) reg(\d+) desc(邻居总数)
+Established   type(int) reg(\d+) desc(established 数量)
+[rule]
+^\s*BGP local router ID : (${LocalRouterId})
+^\s*Local AS number : (${LocalAS})
+^\s*Total number of peers : (${TotalPeers})\s+.*?Peers in established state : (${Established})
+
+BgpPeer type(list) start(^\s*(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}|[0-9A-Fa-f:]+)\s+\d+\s+) end_indent(0) desc(BGP邻居明细)
+[value]
+Peer      type(str) reg([0-9.]+|[0-9A-Fa-f:]+) desc(对端地址)
+Version   type(int) reg(\d+) desc(BGP 版本)
+PeerAS    type(int) reg(\d+) desc(对端 AS)
+MsgRcvd   type(int) reg(\d+) desc(收包数)
+MsgSent   type(int) reg(\d+) desc(发包数)
+OutQ      type(int) reg(\d+) desc(输出队列)
+UpDown    type(str) reg([0-9hms:]+) desc(在线时长)
+State     type(str) reg(Idle|Connect|No neg|Established|OpenSent|Active) desc(状态)
+PrefRcv   type(int) reg(\d+) desc(前缀数)
+[rule]
+^\s*(${Peer})\s+(${Version})\s+(${PeerAS})\s+(${MsgRcvd})\s+(${MsgSent})\s+(${OutQ})\s+(${UpDown})\s+(${State})\s+(${PrefRcv})\s*$
+
+
+
+
+[__test__.01]
+# title: 测试名
+cfgstr = """
+
+<XX-BB-2-HW>display  bgp peer 
+ 
+ BGP local router ID : 120.250.0.12
+ Local AS number : 200
+ Total number of peers : 8                 Peers in established state : 3
+
+  Peer                             V          AS  MsgRcvd  MsgSent  OutQ  Up/Down       State  PrefRcv
+  1.1.1.3                          4         100        0        0     0 0294h25m        Idle        0
+  101.0.100.6                      4         200        0        0     0 00:00:06      No neg        0
+  120.250.0.11                     4         200        0        0     0 00:00:02        Idle        0
+  120.250.0.32                     4         200     7938     9066     0 0130h07m Established       50
+  120.251.0.90                     4         100    35545    41410     0 0293h44m Established        1
+  192.168.201.120                  4         200    17716    20812     0 0147h19m Established        0
+  221.179.170.11                   4         200        0        0     0 0294h25m     Connect        0
+  221.179.180.1                    4         100        0        0     0 0294h25m        Idle        0
+<XX-BB-2-HW>
+"""
+print("------")
+res=run(cfgstr)
+print(res.to_json())
+print("------")
+expect = |
+  BgpPeerTable[0].LocalRouterId = 120.250.0.12
+  BgpPeerTable[0].LocalAS = 200
+  BgpPeerTable[0].TotalPeers = 8
+  BgpPeerTable[0].Established = 3
+  BgpPeer[1].Peer = 101.0.100.6
+  BgpPeer[1].State = No neg
+  BgpPeer[2].Peer = 120.250.0.11
+  BgpPeer[4].Peer = 120.251.0.90
+  BgpPeer[5].Peer = 192.168.201.120
+  BgpPeer[6].Peer = 221.179.170.11
+  BgpPeer[6].State = Connect
+  BgpPeer[0].State = Idle
+  BgpPeer[3].State = Established
+  BgpPeer[7].Peer = 221.179.180.1
