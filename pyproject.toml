@@ -3,7 +3,7 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "netparse-cmdb"
+name = "py-netparse"
 version = "0.10.0"
 description = "网络设备配置解析器：模板 DSL + 嵌套状态栈，把华为/中兴/Nokia 配置解析成结构化 JSON"
 readme = "README.md"
