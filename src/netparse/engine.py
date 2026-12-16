@@ -206,6 +206,27 @@ class Coll:
                     "集合 %s 的 end_indent(...) 必须是整数，收到 %r" % (name, raw))
 
 
+    def schema(self, sample=None):
+        """字段说明书：{字段: {type, desc, key, func, sample?}}（AI 消费形态）。
+
+        sample 传入该集合的一条记录 dict 时，附带每个字段的样本值
+        （AI 看样例比看 desc 更直观；取不到的字段不出 sample 键）。
+        """
+        fields = {}
+        for f in self.all_fields.values():
+            info = {"type": f.type}
+            if f.desc:
+                info["desc"] = f.desc
+            if f.is_key:
+                info["key"] = True
+            if f.func:
+                info["func"] = f.func
+            if sample and f.path in sample:
+                info["sample"] = sample[f.path]
+            fields[f.path] = info
+        out = {"desc": self.desc, "fields": fields}
+        return out
+
     def __repr__(self):
         return f"<Coll {self.name} d={self.indent} children={[c.name for c in self.children]}>"
 
@@ -1509,7 +1530,7 @@ def run_files(colls, *paths, pattern="*.log", recursive=False,
 
 
 
-def run(colls, lines, *, trace=None, fields=None, encoding="utf-8", where=None, stats=False):
+def run(colls, lines, *, trace=None, fields=None, encoding="utf-8", where=None, stats=False, with_schema=False):
     """trace: 可选列表，传入后记录每一行的匹配情况 (行号, 原始行, 命中集合名或 None)。
 
     这是 lint「命令覆盖率」统计的数据来源——必须来自真实匹配过程，
@@ -1776,12 +1797,16 @@ def run(colls, lines, *, trace=None, fields=None, encoding="utf-8", where=None, 
             filtered_out[cname] = len(recs) - len(kept)
             results[cname] = kept
 
-    if stats:
+    if stats or with_schema:
         import time as _time
-        info = {"lines": len(lines),
-                "records": {k: len(v) for k, v in results.items()},
-                "elapsed": round(_time.perf_counter() - _t0, 3),
-                "filtered": filtered_out}
+        info = {}
+        if stats:
+            info["lines"] = len(lines)
+            info["records"] = {k: len(v) for k, v in results.items()}
+            info["elapsed"] = round(_time.perf_counter() - _t0, 3)
+            info["filtered"] = filtered_out
+        if with_schema:
+            info["schema"] = {c.name: c.schema() for c in colls}
         return results, info
     return results
 

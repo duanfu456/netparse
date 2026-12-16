@@ -305,3 +305,20 @@ def main_lint(args):
     if args.strict and warnings:
         return 1
     return 0
+
+
+def cmd_schema(args):
+    """netparse schema：输出模板字段说明书（AI 消费形态，stdout 纯 JSON）。"""
+    colls = engine.parse_template(args.template, skip_main=True)
+    sample = None
+    if getattr(args, "sample", False) and getattr(args, "config", None):
+        with open(args.config, encoding=getattr(args, "encoding", "utf-8"),
+                  errors="replace") as f:
+            lines = f.readlines()
+        res = engine.run(colls, lines)
+        firsts = {c.name: (res.get(c.name) or [None])[0] for c in colls}
+        sample = firsts
+    out = {c.name: c.schema(sample=sample.get(c.name) if sample else None)
+           for c in colls}
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0

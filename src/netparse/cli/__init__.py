@@ -17,7 +17,7 @@ import sys
 
 from .. import __version__
 
-SUBCOMMANDS = ("parse", "lint", "diff", "route-forms", "readonly", "all")
+SUBCOMMANDS = ("parse", "lint", "diff", "route-forms", "readonly", "schema", "mcp-serve", "all")
 
 
 def preprocess_argv(argv):
@@ -90,6 +90,19 @@ def build_parser():
                    help="额外输出一份 CSV（第一个 list 型集合 → 表格；配合 --where 筛选）")
 
     # ── lint ──
+    p = sub.add_parser("schema", help="输出模板字段说明书 JSON（AI 消费形态；不解析配置）")
+    p.add_argument("template", help="模板路径（.np / .cmdb）")
+    p.add_argument("config", nargs="?", default=None,
+                   help="配置文件（可选；--sample 时用它取样本值）")
+    p.add_argument("--sample", action="store_true",
+                   help="附带样本值（需同时给配置文件）")
+
+    p = sub.add_parser("mcp-serve", help="启动 MCP 服务（AI 集成；需 pip install py-netparse[mcp]）")
+    p.add_argument("--transport", choices=["stdio", "http"], default="stdio",
+                   help="stdio=本机 AI 客户端（默认）；http=常驻服务（远程/多客户端）")
+    p.add_argument("--host", default="127.0.0.1", help="http 模式绑定地址")
+    p.add_argument("--port", type=int, default=8765, help="http 模式端口")
+
     p = sub.add_parser("lint", help="模板体检（不解析配置）")
     p.add_argument("template", help="模板路径（.np / .cmdb）")
     p.add_argument("--json", action="store_true", help="以 JSON 输出问题列表")
@@ -159,6 +172,12 @@ def main(argv=None):
     if args.command == "lint":
         from . import parse as parse_mod
         return parse_mod.main_lint(args)
+    if args.command == "schema":
+        from . import parse as parse_mod
+        return parse_mod.cmd_schema(args)
+    if args.command == "mcp-serve":
+        from .. import mcp_server
+        return mcp_server.main([]) or 0
 
     parser.error("未知子命令：%s" % args.command)
     return 2

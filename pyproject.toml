@@ -21,6 +21,8 @@ dependencies = []
 [project.optional-dependencies]
 # 开发与测试只需要标准库；diff 子命令额外要求能只读访问生产脚本目录（环境依赖，不是 pip 依赖）。
 dev = []
+# MCP 服务（netparse mcp-serve）：AI 集成场景。核心包保持零依赖——SDK 只在 extra 里。
+mcp = ["mcp>=2.0"]
 
 [project.scripts]
 netparse = "netparse.cli:main"
