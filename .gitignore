@@ -4,12 +4,19 @@ diff-report/
 
 # 打包产物
 *.egg-info/
-build/
+build/pyinstaller/
+build/bdist.*
+build/lib/
+build/netparse/
 dist/
 # PyInstaller 产物
-build/
+build/pyinstaller/
+build/bdist.*
+build/lib/
+build/netparse/
 dist/
-*.spec
+# netparse 双 exe 的构建 spec 要进库
+!build/netparse.spec
 # skill 包内的二进制与产物（打包时由脚本生成，不进 git）
 skills/netparse/netparse.exe
 skills/netparse/**/batch_out/
