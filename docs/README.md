@@ -6,7 +6,7 @@
 | [TEMPLATE-GUIDE.md](TEMPLATE-GUIDE.md) | 模板编写手册：**19 个场景**全语法（段头/字段/规则/target/模块化/自测试段…） | 写或改模板 |
 | [TEMPLATE-CHEATSHEET.md](TEMPLATE-CHEATSHEET.md) | 速查：铁律 7 条 + 高频写法 | 日常写模板随手翻 |
 | [__MAIN__-说明.md](__MAIN__-说明.md) | `[__main__]` 自测试段专篇：三种写法 / 注入对象 / 行为规则 / 错误对照 | 给模板加冒烟测试 |
-| [CLI-GUIDE.md](CLI-GUIDE.md) | 命令行：parse/lint/diff/readonly 全参数、`--selftest`、`--fields`、模块化运行 | 跑命令 |
+| [CLI-GUIDE.md](CLI-GUIDE.md) | 命令行：parse/lint/schema/mcp-serve/diff/readonly 全参数、`--selftest`、`--fields`、`--glob/--where/--csv` | 跑命令 |
 | [PYTHON-GUIDE.md](PYTHON-GUIDE.md) | Python API：两步模型、fields 白名单、模块化加载、脱敏控制 | 嵌入自己的脚本 |
 | [FINAL-plan.md](FINAL-plan.md) | 总方案：架构 / 语义 / CMDB 建模 / 版本演进记录 | 了解设计背景 |
 

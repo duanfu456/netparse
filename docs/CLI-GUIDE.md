@@ -9,6 +9,8 @@ netparse parse templates/huawei-vrp.np device.cfg            # 解析：集合�
 netparse parse templates/huawei-vrp.np device.cfg --json     # 完整 JSON（stdout 纯 JSON）
 netparse parse templates/huawei-vrp.np device.cfg --json --fields "Interfaces=Name,Type"
 netparse parse templates/huawei/main.np --selftest           # 只加载模板跑 [__main__] 冒烟
+netparse schema templates/huawei-vrp.np --sample device.cfg  # 字段说明书 JSON（AI 消费）
+netparse mcp-serve                                            # MCP 服务（AI 工具接入，需 [mcp] extra）
 netparse lint  templates/huawei-vrp.np                       # 模板体检
 netparse lint  templates/huawei-vrp.np --strict              # 有警告也非零退出（CI 用）
 netparse diff --sample 200                                     # 与生产台账 19 列对比（需只读语料）
@@ -87,6 +89,46 @@ netparse parse templates/huawei-vrp.np device.cfg --json 2>/dev/null | jq ".Inte
 **批量上千台**：命令行文件夹模式即可（模板只编译一次）；需要更复杂逻辑（如按设备过滤、每台单独落文件）用库方式，见 PYTHON-GUIDE.md。
 
 **脱敏说明**：默认双层开启——模板 `type(secret)` 精确遮蔽（L1）+ 密文形态兜底（L2，华为 `%^%#...%^%#`、中兴 `*NN*base64` / `$5$salt$hash`）。落库/外发场景保持默认即可。
+
+---
+
+## `netparse schema` —— 输出模板字段说明书（AI 消费形态）
+
+```bash
+netparse schema <模板路径> [配置文件] [--sample] [--encoding E]
+```
+
+stdout 输出**纯 JSON**：每个集合的 desc + 全部字段的 `{type, desc, key, func[, sample]}`。
+给 AI（LLM）喂解析结果时，先给 schema 再给数据——AI 不用猜字段含义，上下文比直接给模板原文省 ~10 倍 token。
+
+```bash
+netparse schema templates/huawei/00-device.np                      # 只看结构
+netparse schema syslog-huawei.np 日志.log --sample                 # 附带真实样本值（推荐）
+```
+
+```json
+{"Commands": {"desc": "操作指令", "fields": {
+   "Time":    {"type": "str", "desc": "时间", "sample": "2026-03-20 08:43:08"},
+   "Command": {"type": "str", "desc": "指令", "sample": "display ospf peer"}}}}
+```
+
+## `netparse mcp-serve` —— MCP 服务（AI 集成）
+
+把 netparse 的 4 个能力（parse_schema / parse_file / parse_glob / lint_template）暴露为 MCP 工具，AI 客户端（WorkBuddy / Claude 等）自主调用。
+
+```bash
+pip install "py-netparse[mcp]"          # 需要 MCP SDK（可选 extra，核心包零依赖不变）
+netparse mcp-serve                      # stdio（默认）——本机 AI 客户端
+netparse mcp-serve --transport http --port 8765   # http（远程/多客户端共享）
+```
+
+客户端接入（如 WorkBuddy 的 mcp.json）：
+
+```json
+"netparse": { "command": "netparse", "args": ["mcp-serve"] }
+```
+
+Windows 免 Python 场景用 `netparse-mcp.exe`（MCP 专用 exe，与轻量 CLI exe 分开分发）。
 
 ---
 

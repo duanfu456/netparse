@@ -1374,24 +1374,25 @@ def apply_defaults(rec, coll):
         set_path(rec, segs, convert(val, fld))
 
 
-def run_str(colls, text, *, trace=None, fields=None, where=None, stats=False):
+def run_str(colls, text, *, trace=None, fields=None, where=None, stats=False, with_schema=False):
     """解析多行字符串（显式形态：不探测路径）。
 
     text: 多行配置/日志文本，内部按行拆。
     """
     return run(colls, [ln.rstrip("\r") for ln in text.splitlines()],
-               trace=trace, fields=fields, where=where, stats=stats)
+               trace=trace, fields=fields, where=where, stats=stats,
+               with_schema=with_schema)
 
 
 def run_file(colls, path, *, encoding="utf-8", trace=None, fields=None,
-             where=None, stats=False):
+             where=None, stats=False, with_schema=False):
     """解析单个文件（显式形态：路径不存在立刻报错）。
 
     path: 文件路径。
     """
     with open(path, encoding=encoding, errors="replace") as fh:
         return run(colls, fh.read().splitlines(), trace=trace, fields=fields,
-                   where=where, stats=stats)
+                   where=where, stats=stats, with_schema=with_schema)
 
 
 def _expand_paths(paths, pattern="*", recursive=False):
@@ -1444,6 +1445,7 @@ class BatchResult:
     def __init__(self, records, files_ok, errors, stats):
         self.records = records
         self.files_ok = files_ok
+        self.schema = None
         self.errors = errors
         self.stats = stats
 
@@ -1466,7 +1468,7 @@ class BatchResult:
 
 def run_files(colls, *paths, pattern="*.log", recursive=False,
               encoding="utf-8", on_error="skip", provenance="file",
-              progress=None, fields=None, where=None):
+              progress=None, fields=None, where=None, with_schema=False):
     """多文件批量解析。
 
     paths: 文件路径 / 目录 / 通配符串（任意混传，见 _expand_paths）
@@ -1524,8 +1526,12 @@ def run_files(colls, *paths, pattern="*.log", recursive=False,
     stats = {"files": total, "files_ok": len(files_ok),
              "records": n_records, "elapsed": round(_time.perf_counter() - t0, 3)}
     if provenance == "group":
-        return BatchResult(grouped, files_ok, errors, stats)
-    return BatchResult(merged, files_ok, errors, stats)
+        br = BatchResult(grouped, files_ok, errors, stats)
+    else:
+        br = BatchResult(merged, files_ok, errors, stats)
+    if with_schema:
+        br.schema = {c.name: c.schema() for c in colls}
+    return br
 
 
 

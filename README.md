@@ -13,6 +13,7 @@
 
 ```bash
 pip install -e .
+pip install "py-netparse[mcp]"   # 可选：AI 集成（MCP 服务）
 ```
 
 不装也能用（把 `src` 加进 `PYTHONPATH` 即可）：
@@ -89,6 +90,8 @@ netparse lint  templates/huawei-vrp.np                       # 模板体检
 | 子命令 | 用途 |
 |---|---|
 | `netparse parse` | 按模板解析配置文件 |
+| `netparse schema` | 输出模板字段说明书 JSON（AI 消费；`--sample` 附样本值） |
+| `netparse mcp-serve` | MCP 服务：把解析能力暴露为 AI 工具（需 `pip install "py-netparse[mcp]"`） |
 | `netparse lint` | 模板体检（规则引用、字段声明、凭据标注等） |
 | `netparse diff` | 与 incumbent 的 19 列台账三栏对比（需生产只读语料） |
 | `netparse route-forms` | 静态路由多形态校验（需生产只读语料） |

@@ -226,6 +226,29 @@ def filter_down(value, record=None):
 - list func 返回必须 `list[dict]`（`[]` 合法）；dict func 返回必须 `dict`
 - None 永远合法 = 字段清空（list/dict）/ 留空（普通字段）
 
+## schema：字段说明书导出（AI 消费）
+
+模板里写的 `desc()` 是给 AI 的字段解释——`Coll.schema()` 把它组装成 JSON 形态：
+
+```python
+from netparse import parse_template, run_file
+
+colls = parse_template("syslog-huawei.np", skip_main=True)
+schema = {c.name: c.schema() for c in colls}
+# {"Commands": {"desc": "操作指令", "fields":
+#    {"Command": {"type": "str", "desc": "指令"}, ...}}}
+```
+
+一次调用同时拿结果 + 说明书（喂 AI 的标准形态）：
+
+```python
+r, info = run_file(colls, path, with_schema=True)
+payload = {"schema": info["schema"], "records": dict(r)}
+```
+
+`c.schema(sample=记录dict)` 可附带每个字段的样本值（AI 看样例理解更快）。
+CLI 等价：`netparse schema <模板> [配置] --sample`。
+
 ## 输入形态与函数速查
 
 | 函数 | 输入 | 典型用途 |
