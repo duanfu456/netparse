@@ -1,0 +1,1051 @@
+{
+  "Interfaces": [
+    {
+      "Name": "cgei-0/0/0/1",
+      "Description": "uT:[SNANK-PC-CMNET-RT01-NE5000E]:100G1/3/1/6",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/0/0/2",
+      "Description": "uT:[SNANK-PC-CMNET-RT01-NE5000E]:100G1/3/1/7",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/0/0/3",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/0/0/4"
+    },
+    {
+      "Name": "spi-0/0/0/1"
+    },
+    {
+      "Name": "spi-0/0/0/2"
+    },
+    {
+      "Name": "cgei-0/9/0/1",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/9/0/2",
+      "Description": "TO-SW",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "spi-0/9/0/1"
+    },
+    {
+      "Name": "spi-0/9/0/2"
+    },
+    {
+      "Name": "xgei-0/9/1/1",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "xgei-0/9/1/2",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "xgei-0/9/1/3",
+      "Ipv6Enable": true
+    },
+    {
+      "Name": "xgei-0/9/1/4"
+    },
+    {
+      "Name": "xgei-0/9/1/5"
+    },
+    {
+      "Name": "xgei-0/9/1/6"
+    },
+    {
+      "Name": "xgei-0/9/1/7"
+    },
+    {
+      "Name": "xgei-0/9/1/8"
+    },
+    {
+      "Name": "xgei-0/9/1/9"
+    },
+    {
+      "Name": "xgei-0/9/1/10"
+    },
+    {
+      "Name": "xgei-0/9/1/11"
+    },
+    {
+      "Name": "xgei-0/9/1/12"
+    },
+    {
+      "Name": "xgei-0/9/1/13"
+    },
+    {
+      "Name": "xgei-0/9/1/14"
+    },
+    {
+      "Name": "xgei-0/9/1/15"
+    },
+    {
+      "Name": "xgei-0/9/1/16"
+    },
+    {
+      "Name": "xgei-0/9/1/17"
+    },
+    {
+      "Name": "xgei-0/9/1/18"
+    },
+    {
+      "Name": "xgei-0/9/1/19"
+    },
+    {
+      "Name": "xgei-0/9/1/20"
+    },
+    {
+      "Name": "cgei-0/10/0/1",
+      "Description": "TO-SW",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/10/0/2",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/10/0/3",
+      "Description": "uT:[SNANK-PC-CMNET-RT02-NE5000E]:100G1/1/1/6",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/10/0/4",
+      "Description": "uT:[SNANK-PC-CMNET-RT02-NE5000E]:100G1/3/1/7",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "spi-0/10/0/1"
+    },
+    {
+      "Name": "spi-0/10/0/2"
+    },
+    {
+      "Name": "cgei-0/17/0/1",
+      "Description": "uT:[SNANK-PC-CMNET-RT01-NE5000E]:100G1/1/1/3",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "cgei-0/17/0/2",
+      "AdminStatus": "up"
+    },
+    {
+      "Name": "spi-0/17/0/1"
+    },
+    {
+      "Name": "spi-0/17/0/2"
+    },
+    {
+      "Name": "xgei-0/17/1/1"
+    },
+    {
+      "Name": "xgei-0/17/1/2"
+    },
+    {
+      "Name": "xgei-0/17/1/3"
+    },
+    {
+      "Name": "xgei-0/17/1/4"
+    },
+    {
+      "Name": "xgei-0/17/1/5"
+    },
+    {
+      "Name": "xgei-0/17/1/6"
+    },
+    {
+      "Name": "xgei-0/17/1/7"
+    },
+    {
+      "Name": "xgei-0/17/1/8"
+    },
+    {
+      "Name": "xgei-0/17/1/9"
+    },
+    {
+      "Name": "xgei-0/17/1/10"
+    },
+    {
+      "Name": "xgei-0/17/1/11"
+    },
+    {
+      "Name": "xgei-0/17/1/12"
+    },
+    {
+      "Name": "xgei-0/17/1/13"
+    },
+    {
+      "Name": "xgei-0/17/1/14"
+    },
+    {
+      "Name": "xgei-0/17/1/15"
+    },
+    {
+      "Name": "xgei-0/17/1/16"
+    },
+    {
+      "Name": "xgei-0/17/1/17"
+    },
+    {
+      "Name": "xgei-0/17/1/18"
+    },
+    {
+      "Name": "xgei-0/17/1/19"
+    },
+    {
+      "Name": "xgei-0/17/1/20"
+    },
+    {
+      "Name": "ptp-0/26/0/1"
+    },
+    {
+      "Name": "ptp-0/26/0/2"
+    },
+    {
+      "Name": "extimer-0/26/0/1"
+    },
+    {
+      "Name": "extimer-0/26/0/2"
+    },
+    {
+      "Name": "extimer-0/26/0/3"
+    },
+    {
+      "Name": "gps-0/26/0/3"
+    },
+    {
+      "Name": "gps-0/26/0/4"
+    },
+    {
+      "Name": "qx_eth-0/26/0/1"
+    },
+    {
+      "Name": "ptp-0/27/0/1"
+    },
+    {
+      "Name": "ptp-0/27/0/2"
+    },
+    {
+      "Name": "extimer-0/27/0/1"
+    },
+    {
+      "Name": "extimer-0/27/0/2"
+    },
+    {
+      "Name": "extimer-0/27/0/3"
+    },
+    {
+      "Name": "gps-0/27/0/3"
+    },
+    {
+      "Name": "gps-0/27/0/4"
+    },
+    {
+      "Name": "qx_eth-0/27/0/1"
+    },
+    {
+      "Name": "mgmt_eth",
+      "IpAddress": [
+        {
+          "Address": "192.168.0.1",
+          "Mask": "255.255.255.0"
+        }
+      ],
+      "Ipv6Address": [
+        {
+          "Address": "2000::8/64"
+        }
+      ]
+    },
+    {
+      "Name": "loopback1",
+      "Description": "For-Management",
+      "IpAddress": [
+        {
+          "Address": "218.200.1.115",
+          "Mask": "255.255.255.255"
+        }
+      ]
+    },
+    {
+      "Name": "loopback6",
+      "Description": "For Management_IPv6",
+      "Ipv6Enable": true,
+      "Ipv6Address": [
+        {
+          "Address": "2409:8070:109c:fff::1/128"
+        }
+      ]
+    },
+    {
+      "Name": "null1"
+    },
+    {
+      "Name": "smartgroup1",
+      "Description": "uT:[SNANK-PC-CMNET-RT01-NE5000E]-eth-trunk71=1*100G",
+      "Mtu": 4574,
+      "IpMtu": 4474,
+      "IpAddress": [
+        {
+          "Address": "120.192.238.6",
+          "Mask": "255.255.255.252"
+        }
+      ],
+      "Ipv6Enable": true,
+      "Ipv6Mtu": 4474,
+      "Ipv6Address": [
+        {
+          "Address": "2409:8070:9a:1::7043/127"
+        }
+      ]
+    },
+    {
+      "Name": "smartgroup2",
+      "Description": "uT:[SNANK-PC-CMNET-RT02-NE5000E]-eth-trunk71=1*100G",
+      "Mtu": 4574,
+      "IpMtu": 4474,
+      "IpAddress": [
+        {
+          "Address": "120.192.238.10",
+          "Mask": "255.255.255.252"
+        }
+      ],
+      "Ipv6Enable": true,
+      "Ipv6Mtu": 4474,
+      "Ipv6Address": [
+        {
+          "Address": "2409:8070:9a:2::7043/127"
+        }
+      ]
+    },
+    {
+      "Name": "smartgroup3",
+      "Description": "TO-Quanzhanyun-wuhanhongyi-SW",
+      "AdminStatus": "down"
+    },
+    {
+      "Name": "smartgroup3.2498",
+      "Description": "haifeng-zhuanxian-shangxing-SW",
+      "IpAddress": [
+        {
+          "Address": "111.21.113.165",
+          "Mask": "255.255.255.252"
+        }
+      ],
+      "Ipv6Enable": true,
+      "AdminStatus": "down"
+    },
+    {
+      "Name": "qx1"
+    },
+    {
+      "Name": "smartgroup1"
+    },
+    {
+      "Name": "smartgroup2"
+    }
+  ],
+  "Acls": [
+    {
+      "Name": "Acl-Anti-virus",
+      "AclRules": [
+        {
+          "Sequence": 1,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 2,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 3,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 4,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 5,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 6,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 7,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 8,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 9,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 10,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 11,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 12,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 13,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 15,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 16,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 17,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 18,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 19,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 20,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 21,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 22,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 23,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 24,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 25,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 26,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 27,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 28,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 29,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 31,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 32,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 33,
+          "Action": "deny",
+          "Protocol": "udp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 34,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 35,
+          "Action": "deny",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        },
+        {
+          "Sequence": 200,
+          "Action": "permit",
+          "Protocol": "ip",
+          "Source": "any"
+        }
+      ]
+    },
+    {
+      "Name": "acl_SNMP_IPv4",
+      "AclRules": [
+        {
+          "Sequence": 1,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 2,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 3,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 4,
+          "Action": "permit"
+        }
+      ]
+    },
+    {
+      "Name": "black-list-acl",
+      "AclRules": [
+        {
+          "Sequence": 100,
+          "Action": "permit",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        }
+      ]
+    },
+    {
+      "Name": "ntp",
+      "AclRules": [
+        {
+          "Sequence": 1,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 2,
+          "Action": "permit"
+        }
+      ]
+    },
+    {
+      "Name": "ssh-ipv4",
+      "AclRules": [
+        {
+          "Sequence": 1,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 2,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 3,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 4,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 5,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 6,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 7,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 8,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 9,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 10,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 11,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 12,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 13,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 15,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 20,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 25,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 30,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 35,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 40,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 45,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 60,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 61,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 62,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 70,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 75,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 80,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 85,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 100,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 105,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 200,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 250,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 255,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 256,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 320,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 325,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 330,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 400,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 421,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 500,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 501,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 502,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 503,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 504,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 505,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 506,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 507,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 510,
+          "Action": "permit"
+        },
+        {
+          "Sequence": 1000,
+          "Action": "deny"
+        }
+      ]
+    },
+    {
+      "Name": "black-list-acl-V6",
+      "AclRules": [
+        {
+          "Sequence": 100,
+          "Action": "permit",
+          "Protocol": "tcp",
+          "Source": "any",
+          "SourceMask": "eq"
+        }
+      ]
+    },
+    {
+      "Name": "ipv6-snmp",
+      "AclRules": [
+        {
+          "Sequence": 100,
+          "Action": "deny",
+          "Protocol": "ipv6",
+          "Source": "any"
+        }
+      ]
+    },
+    {
+      "Name": "ssh-ipv6",
+      "AclRules": [
+        {
+          "Sequence": 100,
+          "Action": "deny",
+          "Protocol": "ipv6",
+          "Source": "any"
+        }
+      ]
+    }
+  ],
+  "Bgp": [
+    {
+      "AsNumber": 64650,
+      "Synchronization": "disable",
+      "RouterId": "218.200.1.115",
+      "MaxPathsIbgp": 16,
+      "Networks": [
+        {
+          "Prefix": "111.21.113.164",
+          "Mask": "255.255.255.252"
+        },
+        {
+          "Prefix": "112.46.220.0",
+          "Mask": "255.255.255.128"
+        },
+        {
+          "Prefix": "112.46.220.128",
+          "Mask": "255.255.255.192"
+        }
+      ],
+      "BgpGroups": [
+        {
+          "Name": "RR-L2",
+          "RemoteAs": 64650,
+          "UpdateSource": "loopback1",
+          "PasswordType": "encrypted",
+          "Password": "******"
+        },
+        {
+          "Name": "RR-L2_IPV6",
+          "RemoteAs": 64650,
+          "UpdateSource": "loopback6",
+          "PasswordType": "encrypted",
+          "Password": "******"
+        }
+      ],
+      "BgpPeers": [
+        {
+          "Peer": "2409:8070:9a:fff::1",
+          "RemoteAs": "64650",
+          "Group": "RR-L2_IPV6",
+          "Description": "uT-SNANK-PC-CMNET-RT01-NE5000E"
+        },
+        {
+          "Peer": "2409:8070:9a:fff::2",
+          "RemoteAs": "64650",
+          "Group": "RR-L2_IPV6",
+          "Description": "uT-SNANK-PC-CMNET-RT02-NE5000E"
+        },
+        {
+          "Peer": "218.200.1.10",
+          "RemoteAs": "64650",
+          "Group": "RR-L2",
+          "Description": "uT-SNANK-PC-CMNET-RT01-NE5000E"
+        },
+        {
+          "Peer": "218.200.31.228",
+          "RemoteAs": "64650",
+          "Group": "RR-L2",
+          "Description": "uT-SNANK-PC-CMNET-RT02-NE5000E"
+        }
+      ]
+    }
+  ],
+  "RouteStatics": [
+    {
+      "Prefix": "112.46.220.0",
+      "Mask": "255.255.255.128",
+      "NextHop": "111.21.131.166"
+    },
+    {
+      "Prefix": "112.46.220.128",
+      "Mask": "255.255.255.192",
+      "NextHop": "111.21.131.166"
+    }
+  ],
+  "VlanRoot": [
+    {
+      "VlanSubifs": [
+        {
+          "Interface": "smartgroup3.2498",
+          "Dot1q": [
+            {
+              "Vlan": 2498
+            }
+          ]
+        },
+        {
+          "Interface": "smartgroup1"
+        },
+        {
+          "Interface": "smartgroup2"
+        },
+        {
+          "Interface": "smartgroup3"
+        },
+        {
+          "Interface": "loopback1"
+        },
+        {
+          "Interface": "loopback6"
+        }
+      ]
+    }
+  ],
+  "LacpRoot": [
+    {
+      "LacpMembers": [
+        {
+          "Member": "smartgroup1",
+          "Mode": "802.3ad"
+        },
+        {
+          "Member": "smartgroup2",
+          "Mode": "802.3ad"
+        },
+        {
+          "Member": "smartgroup3",
+          "Mode": "802.3ad"
+        },
+        {
+          "Member": "cgei-0/0/0/1",
+          "Group": "1",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/0/0/2",
+          "Group": "1",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/9/0/1",
+          "Group": "2",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/9/0/2",
+          "Group": "3",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/10/0/1",
+          "Group": "3",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/10/0/3",
+          "Group": "2",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/10/0/4",
+          "Group": "2",
+          "Mode": "active",
+          "Timeout": "short"
+        },
+        {
+          "Member": "cgei-0/17/0/1",
+          "Group": "1",
+          "Mode": "active",
+          "Timeout": "short"
+        }
+      ]
+    }
+  ],
+  "Device": [
+    {
+      "HostName": "SNANK-MC-CMNET-SR01-JBSCL3F-M6000/18S"
+    }
+  ]
+}
