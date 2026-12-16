@@ -92,6 +92,29 @@ netparse parse templates/huawei-vrp.np device.cfg --json 2>/dev/null | jq ".Inte
 
 ---
 
+### 批量参数（--glob / --where / --stats / --csv）
+
+```bash
+netparse parse <模板> --glob "E:/logs/**/*.log" --where "Command contains ospf" --stats --csv out.csv
+```
+
+| 参数 | 说明 |
+|---|---|
+| `--glob "<通配符>"` | 文件通配批量（覆盖 config 语义；`**` 递归）——一条命令全量跑批 |
+| `--pattern "*.log"` / `--recursive` | config 为目录时的文件匹配与子目录下钻 |
+| `--encoding gbk` | 文件读取编码（默认 utf-8；老设备日志用 gbk） |
+| `--where "字段 contains 子串"` | 记录级过滤（含匹配）；精确匹配写 `--where "字段=值"` |
+| `--stats` | stderr 输出统计摘要（文件数/记录数/耗时） |
+| `--csv <路径>` | 第一个 list 型集合导出 CSV（utf-8-sig，Excel 直开） |
+
+实测示例（142 文件 23 万条 → 过滤 690 条 ospf 指令出表）：
+
+```bash
+netparse parse syslog-huawei.np --glob "E:/logs/**/*.log" \
+    --where "Command contains ospf" --stats --csv ospf.csv \
+    --fields "Commands=Time,Host,User,Command,_file"
+```
+
 ## `netparse schema` —— 输出模板字段说明书（AI 消费形态）
 
 ```bash

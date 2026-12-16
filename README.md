@@ -7,7 +7,7 @@
 
 ## 📚 文档地图
 
-全部文档索引见 **[docs/README.md](docs/README.md)**（模板手册 / 速查 / CLI / Python API / 自测试专篇）。
+全部文档索引见 **[docs/README.md](docs/README.md)**（模板手册 / 速查 / **CLI 一页纸** / CLI 全参数 / Python API / 自测试专篇）。
 
 ## 安装
 
