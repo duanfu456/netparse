@@ -1,0 +1,90 @@
+name: release-exe
+
+# 触发：推 v* 标签（发版）或手动 workflow_dispatch
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            exe: netparse-linux
+          - os: windows-latest
+            exe: netparse
+          - os: macos-latest
+            exe: netparse-macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 三平台都要 PyInstaller；Linux/macOS 上 UPX 由系统包管理器装
+      - name: Install build deps
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller
+          if [ "$RUNNER_OS" = "Linux" ]; then sudo apt-get update && sudo apt-get install -y upx-ucl; fi
+          if [ "$RUNNER_OS" = "macOS" ]; then brew install upx; fi
+
+      # UPX 可选：装到了就自动生效（spec upx=True），没装 PyInstaller 自动跳过
+      - name: Build (lightweight CLI exe)
+        shell: bash
+        run: |
+          python -m PyInstaller build/netparse.spec \
+            --distpath dist/${{ matrix.exe }} \
+            --workpath build/pyinstaller \
+            --noconfirm
+
+      - name: Rename artifacts
+        shell: bash
+        run: |
+          cd dist/${{ matrix.exe }}
+          # 轻量 CLI：Windows=netparse.exe / Linux=netparse-linux / macOS=netparse-macos
+          if [ -f netparse.exe ] && [ "$RUNNER_OS" != "Windows" ]; then mv netparse.exe ${{ matrix.exe }}; fi
+          ls -la
+
+      # Windows 额外产出 netparse-mcp.exe（MCP 服务，本方案只在 Windows 分发）
+      - name: Build netparse-mcp.exe (Windows only)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          # 从 dist 目录拷出 mcp exe（spec 里 EXE name='netparse-mcp' 产出在同级）
+          Copy-Item dist/${{ matrix.exe }}/netparse-mcp.exe dist/netparse-mcp-${{ github.ref_name }}.exe
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.exe }}-${{ github.ref_name }}
+          path: |
+            dist/${{ matrix.exe }}/*
+            dist/netparse-mcp-*.exe
+          if-no-files-found: warn
+
+  release:
+    needs: build-exe
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub Release with exes
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/**/*.exe
+            artifacts/**/netparse-*
+          generate_release_notes: true
