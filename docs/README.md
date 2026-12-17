@@ -1,4 +1,4 @@
-# 文档地图
+﻿# 文档地图
 
 | 文档 | 内容 | 什么时候看 |
 |---|---|---|
@@ -6,6 +6,7 @@
 | [TEMPLATE-GUIDE.md](TEMPLATE-GUIDE.md) | 模板编写手册：**19 个场景**全语法（段头/字段/规则/target/模块化/自测试段…） | 写或改模板 |
 | [TEMPLATE-CHEATSHEET.md](TEMPLATE-CHEATSHEET.md) | 速查：铁律 7 条 + 高频写法 | 日常写模板随手翻 |
 | [__MAIN__-说明.md](__MAIN__-说明.md) | `[__main__]` 自测试段专篇：三种写法 / 注入对象 / 行为规则 / 错误对照 | 给模板加冒烟测试 |
+| [AI-INTEGRATION.md](AI-INTEGRATION.md) | schema CLI + MCP 双方案完整配置：mcp.json 示例/工具清单/常见坑 | AI 集成 |
 | [CLI-QUICKSTART.md](CLI-QUICKSTART.md) | 一页纸速用手册：六子命令/三场景/参数速查/退出码/MCP 接入 | 新手起步 & AI 上下文 |
 | [CLI-GUIDE.md](CLI-GUIDE.md) | 命令行：parse/lint/schema/mcp-serve/diff/readonly 全参数、`--selftest`、`--fields`、`--glob/--where/--csv` | 跑命令 |
 | [PYTHON-GUIDE.md](PYTHON-GUIDE.md) | Python API：两步模型、fields 白名单、模块化加载、脱敏控制 | 嵌入自己的脚本 |
@@ -42,3 +43,4 @@ netparse parse templates/huawei/main.np device.cfg --json          # 全量解�
 netparse parse templates/huawei/main.np --selftest                 # 模板自测试
 netparse parse templates/huawei/main.np device.cfg --json --fields "Interfaces=Name,Type"
 ```
+
